@@ -23,14 +23,12 @@
   </div>
 
   <script>
-    let taxaKrwUsd = 0.00072; // Cotação de reserva
-    let taxaUsdBrl = 5.69;    // Cotação de reserva
+    let taxaKrwUsd = 0.00072;
+    let taxaUsdBrl = 5.69;
 
-    // Taxas fixas em Won (KRW) — Monsta X isento de proxy
     const TAXA_PROXY_KRW = 0;        // Isento de taxa da proxy
-    const TAXA_PAYSABLE_KRW = 2000;  // +₩2.000 taxa da Paysable
-
-    // Taxas em porcentagem
+    const TAXA_PAYSABLE_KRW = 1000;  // +₩1.000 taxa de serviço Paysable
+    const MARGEM_PAYSABLE = 1.16;    // +16% câmbio interno KRW->USD da Paysable
     const TAXA_PAYPAL = 1.045;       // +4,5% conversão PayPal
     const SPREAD_SICREDI = 1.01;     // +1% spread Sicredi
     const TAXA_IOF = 1.04;           // +4% IOF
@@ -62,7 +60,7 @@
       }
 
       const totalKrw = valorKrw + TAXA_PROXY_KRW + TAXA_PAYSABLE_KRW;
-      const valorUsd = totalKrw * taxaKrwUsd;
+      const valorUsd = totalKrw * taxaKrwUsd * MARGEM_PAYSABLE;
       const valorExato = valorUsd * taxaUsdBrl * TAXA_PAYPAL * SPREAD_SICREDI * TAXA_IOF * TAXA_CEG;
 
       const valorArredondado = Math.round(valorExato);
