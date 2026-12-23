@@ -19,11 +19,14 @@
     <div style="background: #f4f7f6; padding: 14px 12px; border-radius: 10px; text-align: center;">
       <span style="font-size: 12px; color: #666; display: block;">Valor Final Estimado:</span>
       <strong id="resultado-brl" style="font-size: 26px; color: #1b5e20; display: block; margin-top: 4px;">R$ 0,00</strong>
+      <span style="font-size: 11px; color: #777; display: block; margin-top: 8px; line-height: 1.3;">
+        *Estimativa referente apenas ao item e taxas de compra. Não inclui fretes nem taxas aduaneiras.
+      </span>
     </div>
   </div>
 
   <script>
-    let cotacaoKrwBrl = 0.0041; // Cotação de reserva caso a internet oscile
+    let cotacaoKrwBrl = 0.0041;
 
     const TAXA_PAYSABLE_KRW = 2000;  // +₩2.000 taxa da Paysable
     const TAXA_SPREAD = 1.04;        // +4% spread
@@ -54,13 +57,8 @@
         return;
       }
 
-      // 1. Item + ₩2.000 Paysable -> converte direto para Reais
       const valorEmReais = (valorKrw + TAXA_PAYSABLE_KRW) * cotacaoKrwBrl;
-
-      // 2. Aplica +4% Spread, +4% IOF e +3% da sua taxa sobre o valor em Reais
       const valorExato = valorEmReais * TAXA_SPREAD * TAXA_IOF * TAXA_CEG;
-
-      // Arredondamento padrão para Real inteiro
       const valorArredondado = Math.round(valorExato);
 
       displayBrl.textContent = valorArredondado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
